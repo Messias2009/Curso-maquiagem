@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
   ArrowRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
-  Clock3, Heart, Mail, ShieldCheck, Smartphone, Sparkles, Brush, Palette,
+  Clock3, Heart, Mail, ShieldCheck, Sparkles, Brush, Palette,
   Eye, BookOpen, GraduationCap, Home, Lock, Star,
 } from 'lucide-react';
 import { AdminPanel } from './components/AdminPanel.tsx';
-import { Footer } from './components/Footer.tsx';
 import { Header } from './components/Header.tsx';
 import { PaymentConfirmationPage } from './components/PaymentConfirmationPage.tsx';
 import { SafeImage } from './components/SafeImage.tsx';
@@ -114,7 +113,7 @@ export default function App() {
   if (isAdminRoute) return <AdminPanel initialConfig={config} onConfigSaved={setConfig} />;
   if (isConfirmationRoute) return <PaymentConfirmationPage config={config} />;
 
-  const checkoutClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const checkoutClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!config.checkoutUrl) {
       event.preventDefault();
       setCheckoutNotice(true);
